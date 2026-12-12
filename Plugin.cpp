@@ -41,7 +41,7 @@ public:
     const String getName() const override{return "Prompt MIDI";} void prepareToPlay(double,int)override{} void releaseResources()override{}
     bool isBusesLayoutSupported(const BusesLayout& l)const override{return l.getMainOutputChannelSet()==AudioChannelSet::mono()||l.getMainOutputChannelSet()==AudioChannelSet::stereo();}
     void processBlock(AudioBuffer<float>& b,MidiBuffer& midi)override{b.clear();midi.clear();}
-    bool acceptsMidi()const override{return false;}bool producesMidi()const override{return false;}bool isMidiEffect()const override{return false;}double getTailLengthSeconds()const override{return 0;}
+    bool acceptsMidi()const override{return true;}bool producesMidi()const override{return false;}bool isMidiEffect()const override{return false;}double getTailLengthSeconds()const override{return 0;}
     bool hasEditor()const override{return true;}AudioProcessorEditor* createEditor()override;
     int getNumPrograms()override{return 1;}int getCurrentProgram()override{return 0;}void setCurrentProgram(int)override{}const String getProgramName(int)override{return {};}void changeProgramName(int,const String&)override{}
     // Never store the secret in a DAW session or preset.
